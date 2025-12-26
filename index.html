@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>繆米美學 | MEAW ME BEAUTY | </title>
+
+    <link rel="apple-touch-icon" href="icon.png">
+    <link rel="icon" type="image/png" href="icon.png">
+
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Zen+Maru+Gothic:wght@300;400;500;700&display=swap" rel="stylesheet">
+    
+<style>
+        :root {
+            --forest-bg: #1a3a2e;
+            --border-base: #2d5a47;
+            --border-hover: #3d6a57;
+            --border-trans: rgba(45, 90, 71, 0.8);
+            --nav-bg: rgba(26, 58, 46, 0.98);
+            --btn-bg: rgba(15, 40, 33, 0.95);
+            --btn-hover: rgba(22, 53, 48, 0.9);
+            --card-bg: rgba(245, 241, 232, 0.10);
+            
+            --white-main: #f5f1e8;
+            --white-sec: #d4cfc4;
+            --gold-main: #c9b896;
+            --grey-green: #8b9d8a;
+            --text-shadow: rgba(0, 0, 0, 0.5);
+        }
+
+        body { 
+            background-color: var(--forest-bg); 
+            color: var(--white-main); 
+            font-family: 'Noto Sans TC', 'Zen Maru Gothic', sans-serif;
+            margin: 0; padding: 0;
+            -webkit-tap-highlight-color: transparent;
+            overflow-x: hidden;
+            /* 修改：行距與字距加寬 */
+            line-height: 2.2;
+            letter-spacing: 1.8px;
+            font-size: 14px;
+        }
+
+        .app-wrapper { width: 100%; max-width: 500px; margin: 0 auto; min-height: 100vh; display: flex; flex-direction: column; }
+
+        .brand-header { padding: 40px 0 20px; text-align: center; }
+        .logo-box { width: 90%; max-width: 400px; margin: 0 auto 15px; }
+        .logo-img { width: 100%; height: auto; mix-blend-mode: lighten; }
+        
+        .studio-name { 
+            font-size: 32px; font-weight: 700; color: var(--white-main); 
+            text-shadow: 0 2px 8px var(--text-shadow); letter-spacing: 4px; margin-bottom: 8px; 
+        }
+        .studio-subtitle { 
+            font-size: 15px; font-weight: 400; color: var(--gold-main); 
+            letter-spacing: 3px; text-shadow: 0 1px 4px var(--text-shadow);
+        }
+
+        .page-content { display: none; }
+        .page-content.active { display: block; animation: fadeIn 0.4s ease; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        /* 修改：除了首頁外內容上移 1cm */
+        .page-content:not(#page-home) { margin-top: -38px; }
+
+        .dropdown-container { margin: 0 1.2rem 12px 1.2rem; }
+        .dropdown-header {
+            background: var(--card-bg); border: 1px solid var(--border-base); border-radius: 8px;
+            padding: 12px 18px; display: flex; justify-content: space-between; align-items: center; cursor: pointer;
+            transition: all 0.3s;
+            /* 修改：微立體感 */
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1), inset 0 1px 1px rgba(255,255,255,0.05);
+        }
+        .dropdown-header:hover { border-color: var(--border-hover); background: rgba(245, 241, 232, 0.15); }
+        .dropdown-title { font-size: 16px; font-weight: 600; color: var(--gold-main); letter-spacing: 1.5px; }
+        .dropdown-arrow { font-size: 16px; transition: transform 0.4s; color: var(--gold-main); font-weight: bold; }
+        .dropdown-content {
+            max-height: 0; overflow: hidden; transition: max-height 0.4s cubic-bezier(0, 1, 0, 1);
+            background: rgba(245, 241, 232, 0.03); border-radius: 0 0 8px 8px; margin: 0 1px;
+        }
+        .dropdown-container.open .dropdown-header { border-radius: 8px 8px 0 0; border-bottom: none; }
+        .dropdown-container.open .dropdown-content { max-height: 5000px; padding: 20px 18px; border: 1px solid var(--border-base); border-top: none; }
+        .dropdown-container.open .dropdown-arrow { transform: rotate(180deg); }
+
+        .bullet-list { list-style: none; padding: 0; margin: 0; }
+        .bullet-list li { font-size: 13.5px; color: var(--white-sec); letter-spacing: 1.2px; margin-bottom: 8px; }
+        
+        /* 符號對齊設定 */
+        .symbol { display: inline-block; width: 1.2em; text-align: center; }
+        
+        /* 修改：新增預約須知 ． 號專用內縮 (縮進 1.5em) */
+        .symbol-dot { display: inline-block; width: 1.2em; text-align: center; margin-left: 1em; }
+        
+        .main-item { color: var(--white-main) !important; font-weight: 500; }
+        .sub-item { color: var(--grey-green) !important; font-size: 13px !important; }
+
+        .price-table { width: 100%; border-collapse: collapse; margin-bottom: 15px; }
+        .price-table th { font-size: 14px; color: var(--gold-main); font-weight: 600; text-align: left; padding: 10px 5px; border-bottom: 1px solid var(--border-base); }
+        .price-table td { font-size: 13.5px; color: var(--white-sec); padding: 10px 5px; border-bottom: 1px solid rgba(45, 90, 71, 0.5); letter-spacing: 1.2px; }
+        .price-value { text-align: left; color: var(--white-main); font-weight: 500; width: 80px; padding-left: 10px !important; }
+
+        /* 修改：美睫價目小字樣式 */
+        .price-sub { display: block; font-size: 11px; color: var(--grey-green); font-weight: normal; line-height: 1.2; margin-top: 2px; }
+
+        .qa-item { margin-bottom: 18px; padding-left: 0.5rem; }
+        .qa-q { color: var(--gold-main); font-weight: 600; font-size: 14px; display: flex; align-items: flex-start; margin-bottom: 8px; letter-spacing: 1.2px; }
+        .qa-q::before { 
+            content: '?'; background: var(--gold-main); color: var(--forest-bg); 
+            width: 18px; height: 18px; min-width: 18px; display: inline-flex; align-items: center; justify-content: center; 
+            border-radius: 50%; margin-right: 10px; font-size: 11px; font-family: Arial, sans-serif; font-weight: bold; margin-top: 3px;
+        }
+        .qa-a { color: var(--white-sec); font-size: 13.5px; padding-left: 30px; line-height: 1.8; letter-spacing: 1.2px; text-indent: -1.2em; padding-left: 3.2em; }
+
+        .section-title { font-size: 22px; font-weight: 600; color: var(--gold-main); text-align: center; margin: 25px 0 15px; letter-spacing: 2px; }
+        
+        /* 修改：卡片區增加立體感 */
+        .m-card { 
+            background: var(--card-bg); border: 1px solid var(--border-base); border-radius: 12px; padding: 20px; margin: 0 1.2rem 15px 0.5rem; 
+            box-shadow: 0 6px 15px rgba(0,0,0,0.4), inset 0 1px 1px rgba(255,255,255,0.05);
+        }
+        .m-card > *:not(.info-title) { margin-left: 0.1rem; } 
+        .info-title { font-size: 17px; font-weight: 600; color: var(--gold-main); margin-bottom: 12px; letter-spacing: 1.5px; }
+        .subsection-title { font-size: 15px; font-weight: 600; color: var(--white-main); margin-bottom: 8px; margin-top: 15px; }
+
+        .map-button { 
+            background: var(--gold-main); color: var(--forest-bg); width: 100%; padding: 10px; border-radius: 8px; 
+            text-align: center; font-size: 14px; font-weight: 600; display: block; margin-top: 15px; text-decoration: none; 
+            transition: opacity 0.3s; margin-left: 0 !important;
+            /* 修改：按鈕微立體 */
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3), inset 0 1px 1px rgba(255,255,255,0.2);
+        }
+        .contact-card { 
+            display: flex; align-items: center; background: var(--btn-bg); border: 1px solid var(--border-base); 
+            padding: 12px; border-radius: 10px; margin-top: 10px; text-decoration: none; transition: background 0.3s;
+            margin-left: 0 !important;
+            /* 修改：按鈕微立體 */
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+        .contact-card:hover { background: var(--btn-hover); }
+        .social-icon { width: 26px; height: 26px; stroke: var(--gold-main); fill: none; margin-right: 15px; }
+
+/* 修改：底座填滿螢幕，按鈕集中在中間 */
+        .bottom-nav { 
+            position: fixed; 
+            bottom: 0; 
+            left: 0; 
+            width: 100%; /* 底座填滿全螢幕寬度 */
+            background: var(--nav-bg); 
+            border-top: 1px solid rgba(45, 90, 71, 0.5); 
+            z-index: 1000; 
+            display: flex; 
+            justify-content: center; /* 讓內層按鈕集中在中間 */
+            padding-bottom: env(safe-area-inset-bottom);
+            box-shadow: 0 -4px 15px rgba(0,0,0,0.5);
+        }
+
+        .tab-button { 
+            /* 修改點：改用 flex 分配，確保每個按鈕寬度一致且點擊區正常 */
+            flex: 1; 
+            max-width: 85px; /* 在 500px 內 6 個按鈕大約每個 83px，設定 85px 確保集中 */
+            padding: 16px 0; 
+            color: var(--grey-green); 
+            font-size: 12px; 
+            text-align: center; 
+            cursor: pointer; 
+            position: relative; 
+            transition: all 0.3s;
+            white-space: nowrap; /* 防止文字斷行 */
+        }
+
+        .tab-button.active { color: var(--white-main); font-weight: 500; }
+        .tab-button.active::before { 
+            content: ''; 
+            position: absolute; 
+            top: 0; 
+            left: 10%; 
+            right: 10%; 
+            height: 3px; 
+            background: var(--gold-main); 
+        }
+
+        #page-notice .bullet-list li, #page-booking .bullet-list li { padding-left: 0.2rem; }
+
+        .top-btn {
+            position: fixed; bottom: 100px; right: 20px; width: 45px; height: 45px;
+            background: var(--nav-bg); border: 1px solid var(--border-base); border-radius: 50%;
+            color: var(--gold-main); display: flex; align-items: center; justify-content: center;
+            font-size: 11px; font-weight: 700; cursor: pointer; z-index: 999;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3); transition: all 0.3s;
+            visibility: hidden; opacity: 0;
+        }
+        .top-btn.visible { visibility: visible; opacity: 1; }
+
+        /* 專屬首頁米白色設定 */
+        #page-home .studio-name { color: #faf3e0 !important; }
+        #page-home .studio-subtitle { color: #c9b896; } /* 副標題維持金，或改 #faf3e0 若您需要 */
+        #page-home .intro-text { color: #faf3e0; opacity: 0.9; }
+        
+        /* 確保按鈕內的文字顏色不受影響 */
+        .contact-card .social-text { color: var(--gold-main) !important; }
+    </style>
+</head>
+<body>
+
+    <div class="app-wrapper">
+        <header class="brand-header">
+            <div class="logo-box"><img src="logo.png" alt="MEAW ME" class="logo-img"></div>
+            <h1 class="studio-name">繆米美學</h1>
+            <div class="studio-subtitle">｜美甲｜美睫｜美容｜</div>
+        </header>
+
+<main id="page-home" class="page-content active pb-32">
+            <div class="text-center px-8 py-4">
+                <p style="font-size: 14px; color: #faf3e0; line-height: 1.8; letter-spacing: 1.5px;">
+                    店內有兩位貓店店長 會神出鬼沒的視察、陪伴及療癒客人。<br><br>
+                    致力於提供最舒適的一站式美業工作室<br>
+                    結合美甲、美睫、美容三個項目<br>
+                    讓每位客人都能以最高的品質 輕鬆還原美貌。
+                </p>
+            </div>
+            
+            <div class="m-card">
+                <h2 class="info-title">營業時間</h2>
+                <div class="flex justify-between text-[14px] mb-2"><span>週一至週六</span><span style="color: #faf3e0;">10:00 - 22:00</span></div>
+                <div class="flex justify-between text-[14px]"><span>週日</span><span style="color: #faf3e0;">公休</span></div>
+            </div>
+
+            <div class="m-card">
+                <h2 class="info-title">付款方式</h2>
+                <div class="text-[14px] space-y-1" style="color: #faf3e0;">
+                    <div>現金</div>
+                    <div>轉帳</div>
+                    <div>街口支付</div>
+                    <div>LINE PAY</div>
+                </div>
+            </div>
+
+            <div class="m-card">
+                <h2 class="info-title">地址</h2>
+                <p class="text-[14px]" style="color: #faf3e0;">中壢SOGO附近</p>
+                <a href="https://maps.app.goo.gl/zhXE9N28NodmVeHf7?g_st=ipc" class="map-button">開啟 Google 地圖</a>
+            </div>
+
+            <div class="m-card">
+                <h2 class="info-title">聯絡我們</h2>
+                <a href="https://www.instagram.com/meawme.beauty?igsh=eDRjZGFtNTcyY28y" target="_blank" class="contact-card">
+                    <svg class="social-icon" viewBox="0 0 24 24" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+                    <div>
+                        <div class="text-[15px] font-semibold text-white">Instagram</div>
+                        <div class="text-[12px] text-[var(--grey-green)]">｜作品集｜不回覆訊息｜</div>
+                    </div>
+                </a>
+                <a href="https://lin.ee/kv6nqyW" target="_blank" class="contact-card">
+                    <svg class="social-icon" viewBox="0 0 24 24" stroke-width="1.5" fill="none" stroke="currentColor">
+                        <path d="M21 11.5C21 7.02 16.97 3.5 12 3.5S3 7.02 3 11.5C3 15.48 6.15 18.73 10.35 19.38C10.74 19.45 11.02 19.64 10.92 20.03C10.82 20.42 10.45 21.68 10.45 21.68C10.35 22.07 10.66 21.82 11.16 21.49C11.66 21.16 14.16 19.49 15.34 18.73C18.66 18.15 21 15.11 21 11.5Z"></path>
+                        <text x="12" y="13" font-family="Arial" font-size="4" font-weight="bold" fill="currentColor" text-anchor="middle">LINE</text>
+                    </svg>
+                    <div>
+                        <div class="text-[15px] font-semibold text-white">LINE</div>
+                        <div class="text-[12px] text-[var(--grey-green)]">｜加入LINE@詢問｜</div>
+                    </div>
+                </a>
+            </div>
+        </main>
+
+        <main id="page-notice" class="page-content pb-32">
+            <h2 class="section-title">預約須知</h2>
+            <p class="text-[13px] text-center text-[#8b9d8a] mb-6">（預約視同同意）</p>
+            
+            <div class="m-card">
+                <h3 class="info-title">預約方式</h3>
+                <ul class="bullet-list">
+                    <li>〚全預約制〛需提前3天預約</li>
+                    <li>請加入LINE@，進入預約系統</li>
+                    <li>時段可上預約系統查看</li>
+                    <li>釋出空檔會在LINE VOOM當月優惠的留言區</li>
+                    <li>定金需於12小時內完成支付，會於當日消費折抵</li>
+                    <li>當天請『準時』抵達，請勿〚遲到/提早〛超過10分鐘</li>
+                </ul>
+            </div>
+
+            <div class="m-card">
+                <h3 class="info-title">預約規範</h3>
+                <ul class="bullet-list">
+                    <li>遲到超過10分鐘視為取消</li>
+                    <li>取消、更改需提前3天告知</li>
+                    <li>臨時取消、更改或無故未到，定金不退</li>
+                    <li>當月取消三次，則無法預約</li>
+                </ul>
+            </div>
+
+            <div class="m-card">
+                <h3 class="info-title">付款方式</h3>
+                <ul class="bullet-list">
+                    <li>接受現金、轉帳、街口支付、LINE PAY</li>
+                    <li>服務完成於現場結帳</li>
+                </ul>
+            </div>
+
+            <div class="m-card">
+                <h3 class="info-title">重要提醒</h3>
+                <ul class="bullet-list">
+                    <li>店內有貓，如會過敏請三思</li>
+                    <li>攜伴限一位，且需提前告知</li>
+                    <li>工作室禁止吃東西，請提前用餐</li>
+                    <li>過程中若有不適、不滿意的情況請當下即反應</li>
+                </ul>
+            </div>
+        </main>
+
+<main id="page-nail" class="page-content pb-32">
+            <h2 class="section-title">美甲服務</h2>
+            <div class="dropdown-container">
+                <div class="dropdown-header" onclick="toggleDropdown(this)"><span class="dropdown-title">預約須知 <small style="font-size:12px; color:var(--grey-green)">*預約視同同意</small></span><span class="dropdown-arrow">﹀</span></div>
+                <div class="dropdown-content">
+                    <ul class="bullet-list">
+                        <li class="main-item"><span class="symbol">｜</span>請保持預約當天指甲超過指肉至少3mm</li>
+                        <li class="sub-item"><span class="symbol-dot">．</span>不然修出來的形狀不好看</li>
+                        <li class="sub-item"><span class="symbol-dot">．</span>操作時無法包邊，導致牢固性不佳</li>
+                        <li class="main-item"><span class="symbol">｜</span>只要指甲上殘有凝膠，都需預約卸甲</li>
+                        <li class="sub-item"><span class="symbol-dot">．</span>若未預約當天會加收$500趕工費或取消不退定金。</li>
+                        <li class="main-item"><span class="symbol">｜</span>無足部美甲</li>
+                        <li class="sub-item"><span class="symbol-dot">．</span>病甲、問題甲預約請先溝通再預約</li>
+                        <li class="sub-item"><span class="symbol-dot">．</span>未溝通者一律取消，定金不退</li>
+                        <li class="main-item"><span class="symbol">｜</span>延甲需提前預約</li>
+                        <li class="sub-item"><span class="symbol-dot">．</span>不接受當天臨時告知</li>
+                        <li class="main-item"><span class="symbol">｜</span>不挑款，請備註色系或風格／喜好</li>
+                        <li class="sub-item"><span class="symbol-dot">．</span>由我設計，不得干涉</li>
+                        <li class="main-item"><span class="symbol">｜</span>開運設計需備註提供出生年月日、時間及加強方向</li>
+                        <li class="sub-item"><span class="symbol-dot">．</span>由我設計，不得干涉</li>
+                        <li class="main-item"><span class="symbol">｜</span>自帶圖需先傳圖報價、討論後做預約</li>
+                        <li class="sub-item"><span class="symbol-dot">．</span>未溝通則一律取消，定金不退</li>
+                        <li class="sub-item"><span class="symbol-dot">．</span>每一店使用的膠、素材皆不同，無法做到百分之百完美複刻</li>
+                        <li class="sub-item"><span class="symbol-dot">．</span>完美主義請勿預約</li>
+                        <li class="main-item"><span class="symbol">｜</span>本店卸甲會使用到卸甲水</li>
+                        <li class="sub-item"><span class="symbol-dot">．</span>孕婦 or 有過敏史請在預約時備註</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="dropdown-container">
+                <div class="dropdown-header" onclick="toggleDropdown(this)"><span class="dropdown-title">價目表</span><span class="dropdown-arrow">﹀</span></div>
+                <div class="dropdown-content">
+                    <table class="price-table">
+                        <tr><th>項目名稱</th><th class="price-value">價格</th></tr>
+                        <tr><td>指甲護理〚裸色〛</td><td class="price-value">$600</td></tr>
+                        <tr><td>純色〚單色/跳色〛</td><td class="price-value">$700</td></tr>
+                        <tr><td>貓眼／漸層／法式／鏡面/碎鑽</td><td class="price-value">$800</td></tr>
+                        <tr><td>自帶圖</td><td class="price-value">$900↑</td></tr>
+                        <tr><td>不挑款 - 簡約</td><td class="price-value">$900</td></tr>
+                        <tr><td>不挑款 - 輕奢</td><td class="price-value">$1,000</td></tr>
+                        <tr><td>開運設計</td><td class="price-value">$1,200</td></tr>
+                    </table>
+                </div>
+            </div>
+            <div class="dropdown-container">
+                <div class="dropdown-header" onclick="toggleDropdown(this)"><span class="dropdown-title">加購項目</span><span class="dropdown-arrow">﹀</span></div>
+                <div class="dropdown-content">
+                    <div class="subsection-title">卸甲續作</div>
+                    <table class="price-table">
+                        <tr><td>本店</td><td class="price-value">$200</td></tr>
+                        <tr><td>他店</td><td class="price-value">$300</td></tr>
+                    </table>
+                    <div class="subsection-title">純卸甲</div>
+                    <table class="price-table">
+                        <tr><td>本店</td><td class="price-value">$300</td></tr>
+                        <tr><td>他店</td><td class="price-value">$500</td></tr>
+                    </table>
+                    <div class="subsection-title">延甲</div>
+                    <table class="price-table">
+                        <tr><td>甲片</td><td class="price-value">$50/指</td></tr>
+                    </table>
+                    <div class="subsection-title">手部SPA護理</div>
+                    <table class="price-table">
+                        <tr><td>基礎</td><td class="price-value">$500</td></tr>
+                        <tr><td>進階</td><td class="price-value">$800</td></tr>
+                    </table>
+                </div>
+            </div>
+            <div class="dropdown-container">
+                <div class="dropdown-header" onclick="toggleDropdown(this)"><span class="dropdown-title">常見問題</span><span class="dropdown-arrow">﹀</span></div>
+                <div class="dropdown-content">
+                    <div class="qa-item"><div class="qa-q">美甲可以維持多久？</div><div class="qa-a">｜ 凝膠美甲通常可以維持 2-3 週，實際時間依個人指甲生長速度決定。建議每 2-3 週回來修補，以保持最佳狀態。</div></div>
+                    <div class="qa-item"><div class="qa-q">做完美甲後如何保養？</div><div class="qa-a">｜ 避免使用指甲做事，多多使用指腹。手部易乾燥、起屑，建議多擦指緣油、護手霜來保持手部滋潤。</div></div>
+                    <div class="qa-item"><div class="qa-q">為什麼每次做完沒多久指甲都會翹或進空氣？</div><div class="qa-a">｜ 常常使用指尖（包含：敲打、按鍵、摳東西等），凝膠的硬度會比指甲硬，所以受力程度不同，就會導致凝膠與指甲分離。</div></div>
+                    <div class="qa-item"><div class="qa-q">為什麼每次卸甲後指甲都會變薄？</div><div class="qa-a">｜ 在美甲師的正常操作下，會在上膠前用海綿拋光輕微刻磨甲面，增加凝膠與甲面的摩擦力，增加其牢固度，但不會導致指甲變薄變軟。會覺得變薄變軟是因為習慣凝膠的硬度與厚度，少了凝膠就會覺得變薄變軟了。</div></div>
+                    <div class="qa-item"><div class="qa-q">做指甲後大約多久需要讓指甲休息、呼吸？</div><div class="qa-a">｜ 指甲是代謝出的老廢角質，不需要呼吸。休息與否可聽從美甲師、醫生建議，或是看個人情況。</div></div>
+                    <div class="qa-item"><div class="qa-q">美甲太長可以自己剪短嗎？</div><div class="qa-a">｜ 不可以唷！這會讓凝膠與指甲分離導致綠膿桿菌。可用美甲磨板修到合適位置，不可修太短或自行修型。</div></div>
+                </div>
+            </div>
+        </main>
+
+<main id="page-eyelash" class="page-content pb-32">
+            <h2 class="section-title">美睫服務</h2>
+            <div class="dropdown-container">
+                <div class="dropdown-header" onclick="toggleDropdown(this)"><span class="dropdown-title">預約須知 <small style="font-size:12px; color:var(--grey-green)">*預約視同同意</small></span><span class="dropdown-arrow">﹀</span></div>
+                <div class="dropdown-content">
+                    <ul class="bullet-list">
+                        <li class="main-item"><span class="symbol">｜</span>當天請勿化妝</li><li class="sub-item"><span class="symbol-dot">．</span>避免化妝殘留，導致牢固性降低</li>
+                        <li class="main-item"><span class="symbol">｜</span>以下情況請勿預約美睫，避免無法操作</li>
+                        <li class="sub-item"><span class="symbol-dot">．</span>眼睛容易過敏 </li>
+                        <li class="sub-item"><span class="symbol-dot">．</span>雷射未滿一年</li>
+                        <li class="sub-item"><span class="symbol-dot">．</span>雙眼皮手術未滿三個月</li>
+                        <li class="sub-item"><span class="symbol-dot">．</span>睫毛稀疏狀況嚴重</li>
+                        <li class="sub-item"><span class="symbol-dot">．</span>有眼部疾病、傷口</li>
+                        <li class="main-item"><span class="symbol">｜</span>避免碰水/水氣</li>
+                        <li class="sub-item"><span class="symbol-dot">．</span>嫁接後3至6小時內請勿碰水</li>
+                        <li class="sub-item"><span class="symbol-dot">．</span>2天內避免蒸氣室、烤箱、游泳</li>
+                        <li class="main-item"><span class="symbol">｜</span>日常維護</li><li class="sub-item"><span class="symbol-dot">．</span>避免高溫、揉眼、拉扯、使用睫毛夾</li>
+                        <li class="main-item"><span class="symbol">｜</span>避免使用油性產品</li><li class="sub-item"><span class="symbol-dot">．</span>如卸妝油、睫毛膏、或是含油的彩妝</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="dropdown-container">
+                <div class="dropdown-header" onclick="toggleDropdown(this)"><span class="dropdown-title">價目表</span><span class="dropdown-arrow">﹀</span></div>
+                <div class="dropdown-content">
+                    <table class="price-table">
+                        <tr>
+                            <th>項目</th>
+                            <th class="price-value" style="text-align: center; padding-left: 0 !important;">自然款<span class="price-sub">100根</span></th>
+                            <th class="price-value" style="text-align: center; padding-left: 0 !important;">濃密款<span class="price-sub">180根</span></th>
+                        </tr>
+                        <tr><td>日式單根</td><td class="price-value">$1,100</td><td class="price-value">$1,200</td></tr>
+                        <tr><td>妝感睫毛膏</td><td class="price-value">$1,100</td><td class="price-value">$1,200</td></tr>
+                        <tr><td>媽生小絨花</td><td class="price-value">$1,100</td><td class="price-value">$1,200</td></tr>
+                        <tr><td>人魚YY</td><td class="price-value">$1,100</td><td class="price-value">$1,200</td></tr>
+                        <tr><td>三葉草</td><td class="price-value">$1,100</td><td class="price-value">$1,200</td></tr>
+                        <tr><td>四葉草</td><td class="price-value">$1,100</td><td class="price-value">$1,200</td></tr>
+                        <tr>
+                            <td>造型款 <span class="price-sub" style="display:inline; font-size:10px; margin-left:4px;">*濃密度依照自身睫毛調整</span></td>
+                            <td colspan="2" class="price-value">$1,300</td>
+                        </tr>
+                    </table>
+                    <div class="subsection-title">睫毛管理</div>
+                    <table class="price-table">
+                        <tr><td>上睫毛</td><td class="price-value">$1,000</td></tr>
+                        <tr><td>下睫毛</td><td class="price-value">$300</td></tr>
+                    </table>
+                </div>
+            </div>
+            <div class="dropdown-container">
+                <div class="dropdown-header" onclick="toggleDropdown(this)"><span class="dropdown-title">加購項目</span><span class="dropdown-arrow">﹀</span></div>
+                <div class="dropdown-content">
+                    <div class="subsection-title">下睫毛</div>
+                    <table class="price-table"><tr><td>下睫毛</td><td class="price-value">$100</td></tr></table>
+                    <div class="subsection-title">卸睫續作</div>
+                    <table class="price-table"><tr><td>本店</td><td class="price-value">Free</td></tr><tr><td>他店</td><td class="price-value">$200</td></tr></table>
+                    <div class="subsection-title">補睫</div>
+                    <table class="price-table">
+                        <tr><td>一週內</td><td class="price-value">三折</td></tr>
+                        <tr><td>兩週內</td><td class="price-value">五折</td></tr>
+                        <tr><td>三週內</td><td class="price-value">七折</td></tr>
+                    </table>
+                </div>
+            </div>
+            <div class="dropdown-container">
+                <div class="dropdown-header" onclick="toggleDropdown(this)"><span class="dropdown-title">常見問題</span><span class="dropdown-arrow">﹀</span></div>
+                <div class="dropdown-content">
+                    <div class="qa-item"><div class="qa-q">睫毛可以維持多久？</div><div class="qa-a">｜ 嫁接通常可維持3-4週，建議2-3週回來補。睫毛管理可維持6-8週。</div></div>
+                    <div class="qa-item"><div class="qa-q">接睫毛後如何保養？</div><div class="qa-a">｜ 避免揉眼，溫柔清潔。嫁接後3-6小時不碰水，不使用油性卸妝產品。睡覺時盡量側睡，避免壓到睫毛。</div></div>
+                    <div class="qa-item"><div class="qa-q">美睫可以自行卸除嗎？</div><div class="qa-a">｜ 不建議唷！需專業卸睫劑，自行卸除可能會傷到睫毛與眼睛。</div></div>
+                    <div class="qa-item"><div class="qa-q">可以畫眼妝嗎？</div><div class="qa-a">｜ 可以，但不可使用睫毛膏、睫毛夾與防水眼線液。卸妝時避免使用油性卸妝產品。</div></div>
+                    <div class="qa-item"><div class="qa-q">為什麼接完睫毛過後連自己的睫毛也會掉？</div><div class="qa-a">｜ 這是正常的。睫毛有生長週期約28天左右，時間到了就會自然脫落再重新生長，會建議客人大約2-3週回來補睫，以維持美睫的最佳狀態。</div></div>                    
+                </div>
+            </div>
+        </main>
+
+<main id="page-skin" class="page-content pb-32">
+            <h2 class="section-title">美容服務</h2>
+            <div class="dropdown-container">
+                <div class="dropdown-header" onclick="toggleDropdown(this)"><span class="dropdown-title">預約須知 <small style="font-size:12px; color:var(--grey-green)">*預約視同同意</small></span><span class="dropdown-arrow">﹀</span></div>
+                <div class="dropdown-content">
+                    <ul class="bullet-list">
+                        <li class="main-item"><span class="symbol">｜</span>預約前請先私訊LINE@</li><li class="sub-item"><span class="symbol-dot">．</span>需先諮詢美容師評估狀況</li>
+                        <li class="main-item"><span class="symbol">｜</span>定期回來保養</li><li class="sub-item"><span class="symbol-dot">．</span>效果是長期評估，不能只看單次，肌膚週期為28天</li>
+                        <li class="main-item"><span class="symbol">｜</span>加強防曬與補水</li><li class="sub-item"><span class="symbol-dot">．</span>建議物理防曬，停止使用酸類、美白、去角質產品一週</li>
+                        <li class="main-item"><span class="symbol">｜</span>生活習慣調整</li><li class="sub-item"><span class="symbol-dot">．</span>避免抽菸、喝酒、辛辣食物。一週內避免去溫泉、三溫暖</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="dropdown-container">
+                <div class="dropdown-header" onclick="toggleDropdown(this)"><span class="dropdown-title">價目表</span><span class="dropdown-arrow">﹀</span></div>
+                <div class="dropdown-content">
+                    <table class="price-table">
+                        <tr><th>服務項目</th><th class="price-value">原價</th><th class="price-value">體驗價</th></tr>
+                        <tr><td>復活保濕修護</td><td class="price-value">$1,000</td><td class="price-value">$800</td></tr>
+                        <tr><td>耳燭舒壓</td><td class="price-value">$1,100</td><td class="price-value">$900</td></tr>
+                        <tr><td>面部撥筋</td><td class="price-value">$1,200</td><td class="price-value">$1,000</td></tr>
+                        <tr><td>手工清粉刺</td><td class="price-value">$1,300</td><td class="price-value">$1,100</td></tr>
+                        <tr><td>ES皮膚管理</td><td class="price-value">$1,500</td><td class="price-value">$1,300</td></tr>
+                        <tr><td>藻針喚膚</td><td class="price-value">$1,600</td><td class="price-value">$1,400</td></tr>
+                        <tr><td>MTS駐顏粉底</td><td class="price-value">$1,800</td><td class="price-value">$1,500</td></tr>
+                    </table>
+                </div>
+            </div>
+            <div class="dropdown-container">
+                <div class="dropdown-header" onclick="toggleDropdown(this)"><span class="dropdown-title">加購項目</span><span class="dropdown-arrow">﹀</span></div>
+                <div class="dropdown-content">
+                    <table class="price-table">
+                        <tr>
+                            <td>撥筋〚局部｜臉部〛</td>
+                            <td class="price-value" style="text-align: right; width: auto;">$300／$500</td>
+                        </tr>
+                        <tr>
+                            <td>耳燭舒壓</td>
+                            <td class="price-value" style="text-align: right; width: auto;">$500</td>
+                        </tr>
+                        <tr>
+                            <td>頭部釋壓</td>
+                            <td class="price-value" style="text-align: right; width: auto;">$500</td>
+                        </tr>
+                        <tr>
+                            <td>手工清粉刺〚局部〛</td>
+                            <td class="price-value" style="text-align: right; width: auto;">$500</td>
+                        </tr>
+                        <tr>
+                            <td>藻針喚膚〚局部〛</td>
+                            <td class="price-value" style="text-align: right; width: auto;">$600</td>
+                        </tr>
+                        <tr>
+                            <td>MTS駐顏粉底〚局部〛</td>
+                            <td class="price-value" style="text-align: right; width: auto;">$700</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+            <div class="dropdown-container">
+                <div class="dropdown-header" onclick="toggleDropdown(this)"><span class="dropdown-title">常見問題</span><span class="dropdown-arrow">﹀</span></div>
+                <div class="dropdown-content">
+                    <div class="qa-item"><div class="qa-q">多久做一次臉部護理比較好？</div><div class="qa-a">｜ 正常情況下一個月深度清潔保養一次即可。膚況不穩建議一兩週一次。</div></div>
+                    <div class="qa-item"><div class="qa-q">為什麼剛做完臉會長痘痘？</div><div class="qa-a">｜ 部分課程是幫助肌膚加速代謝，屬暫時代謝反應，多補水保濕後會逐漸改善。建議療程中有任何不適請向美容師反應，做完保養盡量簡單清爽。</div></div>
+                    <div class="qa-item"><div class="qa-q">孕婦可以做美容療程嗎？</div><div class="qa-a">｜ 請預約時告知懷孕狀況，我們會選用溫和產品並調整療程內容。</div></div>
+                </div>
+            </div>
+        </main>
+
+        <main id="page-booking" class="page-content pb-32">
+            <h2 class="section-title">預約方式</h2>
+            <div class="m-card">
+                <h3 class="info-title">如何預約</h3>
+                <p class="text-[13px] text-[#8b9d8a] mb-4">預約前請詳閱預約須知，預約視同同意</p>
+                <ul class="bullet-list">
+                    <li>〚全預約制〛需提前3天預約</li>
+                    <li>請加入LINE@，進入預約系統</li>
+                    <li>時段可上預約系統查看</li>
+                    <li>釋出空檔會在LINE VOOM當月優惠的留言區</li>
+                    <li>定金需於12小時內完成支付，會於當日消費折抵</li>
+                    <li>當天請『準時』抵達，請勿〚遲到/提早〛超過10分鐘</li>
+                </ul>
+            </div>
+            <div class="m-card">
+                <h3 class="info-title">聯絡我們</h3>
+                <a href="https://www.instagram.com/meawme.beauty?igsh=eDRjZGFtNTcyY28y" target="_blank" class="contact-card">
+                    <svg class="social-icon" viewBox="0 0 24 24" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+                    <div><div class="text-[15px] font-semibold text-white">Instagram</div><div class="text-[12px] text-[var(--grey-green)]">｜作品集｜不回覆訊息｜</div></div>
+                </a>
+                <a href="https://lin.ee/kv6nqyW" target="_blank" class="contact-card">
+                    <svg class="social-icon" viewBox="0 0 24 24" stroke-width="1.5" fill="none" stroke="currentColor">
+                        <path d="M21 11.5C21 7.02 16.97 3.5 12 3.5S3 7.02 3 11.5C3 15.48 6.15 18.73 10.35 19.38C10.74 19.45 11.02 19.64 10.92 20.03C10.82 20.42 10.45 21.68 10.45 21.68C10.35 22.07 10.66 21.82 11.16 21.49C11.66 21.16 14.16 19.49 15.34 18.73C18.66 18.15 21 15.11 21 11.5Z"></path>
+                        <text x="12" y="13" font-family="Arial" font-size="4" font-weight="bold" fill="currentColor" text-anchor="middle">LINE</text>
+                    </svg>
+                    <div><div class="text-[15px] font-semibold text-white">LINE</div><div class="text-[12px] text-[var(--grey-green)]">｜加入LINE@詢問｜</div></div>
+                </a>
+            </div>
+            <div class="m-card">
+                <h3 class="info-title">重要提醒</h3>
+                <ul class="bullet-list">
+                    <li>店內有貓，如會過敏請三思</li>
+                    <li>攜伴限一位，且需提前告知</li>
+                    <li>工作室禁止吃東西，請提前用餐</li>
+                    <li>過程中若有不適、不滿意的情況請當下即反應</li>
+                </ul>
+            </div>
+        </main>
+
+        <nav class="bottom-nav">
+            <div class="tab-button active" onclick="switchPage('home', this)">首頁</div>
+            <div class="tab-button" onclick="switchPage('notice', this)">預約須知</div>
+            <div class="tab-button" onclick="switchPage('nail', this)">美甲</div>
+            <div class="tab-button" onclick="switchPage('eyelash', this)">美睫</div>
+            <div class="tab-button" onclick="switchPage('skin', this)">美容</div>
+            <div class="tab-button" onclick="switchPage('booking', this)">預約方式</div>
+        </nav>
+
+        <div id="topBtn" class="top-btn" onclick="scrollToTop()">TOP</div>
+    </div>
+
+    <script>
+        function switchPage(id, btn) {
+            document.querySelectorAll('.page-content').forEach(p => p.classList.remove('active'));
+            document.getElementById('page-' + id).classList.add('active');
+            document.querySelectorAll('.tab-button').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function toggleDropdown(header) {
+            const container = header.parentElement;
+            container.classList.toggle('open');
+        }
+
+        const topBtn = document.getElementById('topBtn');
+        window.onscroll = function() {
+            if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) {
+                topBtn.classList.add('visible');
+            } else {
+                topBtn.classList.remove('visible');
+            }
+        };
+
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
